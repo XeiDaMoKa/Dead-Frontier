@@ -4,7 +4,7 @@ Seven tools for the original Dead Frontier browser game in Fairview. Install the
 
 ## Install the Chrome extension
 
-1. Download **XeiDeadFrontier-v1.0.0.zip** from the [GitHub release](https://github.com/XeiDaMoKa/Dead-Frontier/releases/tag/v1.0.0) and extract it to a folder you can keep.
+1. Download the [current v1.0.0 hotfix ZIP](https://github.com/XeiDaMoKa/Dead-Frontier/releases/download/v1.0.0/XeiDeadFrontier-v1.0.0-hotfix.zip) and extract it to a folder you can keep.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
 4. Open XeiDeadFrontier from the toolbar to choose your tools, then reload [Dead Frontier](https://fairview.deadfrontier.com/onlinezombiemmo/index.php).

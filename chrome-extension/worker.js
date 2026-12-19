@@ -9,7 +9,7 @@ async function startFeatures(sender) {
       .map(feature => `features/${feature.id}.js`);
     if (files.length) await chrome.scripting.executeScript({ target, world, files });
   }
-  return { ok: true };
+  return { ok: true, items: preferences.items !== false };
 }
 
 async function outpostAttacks() {

@@ -1,0 +1,18 @@
+:root:not([data-xeidf-items-off]) #sidebarArmour[data-type*="_colour" i] > img,
+#sidebarArmour > img[data-xeidf-armour] {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: contain;
+}
+
+:root:not([data-xeidf-items-off]) #sidebarArmour[data-type*="_colour" i] > img:not([data-xeidf-armour]),
+#sidebarArmour > img[data-xeidf-armour="waiting"] {
+    visibility: hidden;
+}
+
+#sidebarArmour > img[data-xeidf-armour="colored"] {
+    content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+    background-position: -6px -14.5px;
+    background-size: 125%;
+    background-repeat: no-repeat;
+}

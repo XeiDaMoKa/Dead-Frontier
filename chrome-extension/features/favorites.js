@@ -288,6 +288,20 @@
         return num.toLocaleString();
     }
 
+    // Bank requests use exact, positive whole dollars.
+    function parseBankAmount(value) {
+        const text = value.trim();
+        if (!text) return '';
+        const match = /^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d+))?\s*([kmb])?$/i.exec(text);
+        if (!match) return null;
+        const [, whole, fraction = '', unit = ''] = match;
+        const zeros = { '': 0, k: 3, m: 6, b: 9 }[unit.toLowerCase()];
+        const significantFraction = fraction.replace(/0+$/, '');
+        if ((!unit && fraction) || significantFraction.length > zeros) return null;
+        const amount = BigInt(whole.replace(/,/g, '') + significantFraction.padEnd(zeros, '0'));
+        return amount > 0n && amount <= BigInt(Number.MAX_SAFE_INTEGER) ? String(amount) : null;
+    }
+
     if (currentPage === '15' && params.has('scripts')) {
         const action = params.get('scripts');
         // Only consume the action created by a bank control in this tab, once.
@@ -471,7 +485,8 @@
         const depositInput = document.createElement('input');
         depositInput.type = 'text';
         depositInput.id = 'deposit-amount-input';
-        depositInput.placeholder = 'Amount';
+        depositInput.placeholder = 'e.g. 42k';
+        depositInput.setAttribute('aria-label', 'Deposit amount');
         depositInput.clickCount = 0;
         depositInput.autocomplete = 'off';
         Object.assign(depositInput.style, {
@@ -488,6 +503,7 @@
         });
         depositColumn.appendChild(depositInput);
         const depositButton = document.createElement('button');
+        depositButton.type = 'button';
         depositButton.textContent = 'Deposit All';
         Object.assign(depositButton.style, {
             width: '100%',
@@ -515,7 +531,8 @@
         const withdrawInput = document.createElement('input');
         withdrawInput.type = 'text';
         withdrawInput.id = 'withdraw-amount-input';
-        withdrawInput.placeholder = 'Amount';
+        withdrawInput.placeholder = 'e.g. 42k';
+        withdrawInput.setAttribute('aria-label', 'Withdrawal amount');
         withdrawInput.clickCount = 0;
         withdrawInput.autocomplete = 'off';
         Object.assign(withdrawInput.style, {
@@ -532,6 +549,7 @@
         });
         withdrawColumn.appendChild(withdrawInput);
         const withdrawButton = document.createElement('button');
+        withdrawButton.type = 'button';
         withdrawButton.textContent = 'Withdraw All';
         Object.assign(withdrawButton.style, {
             width: '100%',
@@ -549,14 +567,10 @@
         });
         withdrawColumn.appendChild(withdrawButton);
 
-        function updateDepositButtonText() {
-            const amount = depositInput.value.trim();
-            depositButton.textContent = amount ? 'Deposit' : 'Deposit All';
-        }
-
-        function updateWithdrawButtonText() {
-            const amount = withdrawInput.value.trim();
-            withdrawButton.textContent = amount ? 'Withdraw' : 'Withdraw All';
+        function updateBankInput(input, button, label) {
+            input.setCustomValidity('');
+            input.removeAttribute('aria-invalid');
+            button.textContent = input.value.trim() ? label : `${label} All`;
         }
 
         depositInput.addEventListener('click', () => {
@@ -568,14 +582,14 @@
                 const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % AMOUNTS.length;
                 depositInput.value = AMOUNTS[nextIndex];
                 depositInput.clickCount++;
-                updateDepositButtonText();
+                updateBankInput(depositInput, depositButton, 'Deposit');
             }
         });
         depositInput.addEventListener('input', (e) => {
             if (!AMOUNTS.includes(e.target.value)) {
                 depositInput.clickCount = 1;
             }
-            updateDepositButtonText();
+            updateBankInput(depositInput, depositButton, 'Deposit');
         });
         withdrawInput.addEventListener('click', () => {
             if (withdrawInput.clickCount === 0) {
@@ -586,18 +600,15 @@
                 const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % AMOUNTS.length;
                 withdrawInput.value = AMOUNTS[nextIndex];
                 withdrawInput.clickCount++;
-                updateWithdrawButtonText();
+                updateBankInput(withdrawInput, withdrawButton, 'Withdraw');
             }
         });
         withdrawInput.addEventListener('input', (e) => {
             if (!AMOUNTS.includes(e.target.value)) {
                 withdrawInput.clickCount = 1;
             }
-            updateWithdrawButtonText();
+            updateBankInput(withdrawInput, withdrawButton, 'Withdraw');
         });
-
-        updateDepositButtonText();
-        updateWithdrawButtonText();
 
         const depositHoverBg = '#1a3d1a';
         depositButton.addEventListener('mouseenter', () => {
@@ -622,44 +633,32 @@
             withdrawButton.style.borderColor = '#aa0000';
             withdrawButton.style.textShadow = 'none';
         });
-        depositButton.addEventListener('click', (e) => {
+        function submitBankAmount(e, input, action) {
             e.preventDefault();
             e.stopPropagation();
+            const amount = parseBankAmount(input.value);
+            if (amount === null) {
+                input.setCustomValidity('Enter a positive whole amount, such as 42,000, 42k or 2.5m.');
+                input.setAttribute('aria-invalid', 'true');
+                input.reportValidity();
+                return;
+            }
             if (currentPage === '35') {
                 const searchInput = document.getElementById('searchField');
                 if (searchInput) {
                     localStorage.setItem('lastDFsearch', searchInput.value);
                 }
             }
-            const amount = depositInput.value.trim();
-            let url = `${origin}${path}?page=15&scripts=deposit`;
-            if (amount) {
-                const cleanAmount = amount.replace(/,/g, '');
-                url += `&amount=${cleanAmount}`;
-            }
-            url += `&originPage=${currentPage}`;
-            sessionStorage.setItem('xeidf_bank_destination', new URL(url, location.href).href);
-            window.location.replace(url);
-        });
-        withdrawButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (currentPage === '35') {
-                const searchInput = document.getElementById('searchField');
-                if (searchInput) {
-                    localStorage.setItem('lastDFsearch', searchInput.value);
-                }
-            }
-            const amount = withdrawInput.value.trim();
-            let url = `${origin}${path}?page=15&scripts=${amount ? 'withdraw' : 'withdrawAll'}`;
-            if (amount) {
-                const cleanAmount = amount.replace(/,/g, '');
-                url += `&amount=${cleanAmount}`;
-            }
-            url += `&originPage=${currentPage}`;
-            sessionStorage.setItem('xeidf_bank_destination', new URL(url, location.href).href);
-            window.location.replace(url);
-        });
+            const url = new URL(path, origin);
+            url.searchParams.set('page', '15');
+            url.searchParams.set('scripts', action === 'withdraw' && !amount ? 'withdrawAll' : action);
+            if (amount) url.searchParams.set('amount', amount);
+            url.searchParams.set('originPage', currentPage);
+            sessionStorage.setItem('xeidf_bank_destination', url.href);
+            window.location.replace(url.href);
+        }
+        depositButton.addEventListener('click', event => submitBankAmount(event, depositInput, 'deposit'));
+        withdrawButton.addEventListener('click', event => submitBankAmount(event, withdrawInput, 'withdraw'));
         document.body.appendChild(hoverPanel);
         addHoverLogic(bankIcon, hoverPanel);
     }

@@ -1461,11 +1461,9 @@ function processCollectionBook() {
     }
     // Initialize script when DOM is ready or on full page load to ensure elements exist
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(startObserving, 50);
-        });
+        document.addEventListener('DOMContentLoaded', startObserving, { once: true });
     } else {
-        setTimeout(startObserving, 50);
+        startObserving();
     }
     window.addEventListener('load', () => {
         runInitialFixes();

@@ -79,16 +79,12 @@
         'urban camo'
     ];
 
-    // Transparent placeholder image.
-    const transparentSrc = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-
     // State variables for tooltip and armor processing.
     let customStylesApplied = false;
     let lastHoveredItem = null;
     let processingTooltip = false;
     let armorSlotObserver = null;
-    let sidebarImgObserver = null;
-    let durabilityObserver = null;
+    let sidebarArmourObserver = null;
     let lastProcessedArmor = null;
 
     // Storage keys for equipped armor.
@@ -188,6 +184,7 @@
     }
 
     // Updates sidebar armor display with colored image.
+    const sidebarArmourImages = new WeakMap();
     function updateSidebarArmour() {
         const sidebar = document.getElementById('sidebarArmour');
         if (!sidebar) return;
@@ -195,120 +192,61 @@
         const img = sidebar.querySelector('img');
         if (!img) return;
 
-        const durabilityDiv = sidebar.querySelector('div.opElem');
         const armorSlot = document.querySelector('[data-slottype="armour"] .item');
 
         let itemType = '';
         let baseType = 'armour';
 
         if (armorSlot) {
-
             itemType = armorSlot.dataset.type || '';
-            baseType = armorSlot.dataset.itemtype;
-            if (!baseType) {
-                baseType = getBaseTypeFromItemType(itemType);
-            }
-
-
+            baseType = armorSlot.dataset.itemtype || 'armour';
             if (itemType) {
                 saveArmorToStorage(itemType, baseType);
             } else {
                 clearArmorStorage();
             }
+        } else if (sidebar.dataset.type) {
+            itemType = sidebar.dataset.type;
+            saveArmorToStorage(itemType, baseType);
         } else {
-
             const storedArmor = loadArmorFromStorage();
-
-
             if (storedArmor) {
                 itemType = storedArmor.itemType;
                 baseType = storedArmor.baseType;
-
-            } else {
-
-                const imgSrc = img.src;
-
-
-                if (!imgSrc || imgSrc === transparentSrc || imgSrc.includes('data:image')) {
-
-                    img.style.backgroundImage = '';
-                    img.style.backgroundPosition = '';
-                    img.style.backgroundSize = '';
-                    img.style.backgroundRepeat = '';
-                    img.style.backgroundColor = '';
-                    img.style.filter = '';
-                    img.dataset.processed = 'false';
-                    if (durabilityDiv) {
-                        durabilityDiv.style.display = 'none';
-                    }
-                    return;
-                }
             }
         }
 
-        if (durabilityDiv) {
-            durabilityDiv.style.display = '';
-        }
+        const url = baseType === 'armour' ? getColoredImageUrl(itemType, baseType)?.url : undefined;
+        const previous = sidebarArmourImages.get(img);
+        if (previous && previous.url === url) return;
+        const request = { url };
+        sidebarArmourImages.set(img, request);
 
-        if (baseType !== 'armour') {
-
+        function showNativeImage() {
             img.style.backgroundImage = '';
-            img.style.backgroundPosition = '';
-            img.style.backgroundSize = '';
-            img.style.backgroundRepeat = '';
-            img.style.backgroundColor = '';
-            img.style.filter = '';
-            img.dataset.processed = 'false';
+            img.dataset.xeidfArmour = 'native';
+        }
+        if (!url) {
+            showNativeImage();
             return;
         }
-
-        const newImageData = getColoredImageUrl(itemType, baseType);
-
-
-        if (newImageData) {
-
-            if (img.src !== transparentSrc) {
-                img.src = transparentSrc;
+        // Keep the current crop during gear changes. On a fresh page the slot
+        // stays empty until the chosen sprite is ready to paint.
+        if (img.dataset.xeidfArmour !== 'colored') img.dataset.xeidfArmour = 'waiting';
+        const sprite = new Image();
+        sprite.src = url;
+        const isCurrent = () => img.isConnected && sidebarArmourImages.get(img) === request;
+        async function renderSprite() {
+            try {
+                await sprite.decode();
+                if (!isCurrent()) return;
+                img.style.backgroundImage = `url("${url}")`;
+                img.dataset.xeidfArmour = 'colored';
+            } catch {
+                if (isCurrent()) showNativeImage();
             }
-            img.style.width = '40px';
-            img.style.height = '40px';
-            applyImageWithFallback(img, newImageData, {
-                backgroundPosition: '-6px -14.5px',
-                backgroundSize: '125%',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent'
-            });
-        } else {
-
-            img.style.backgroundImage = '';
-            img.style.backgroundPosition = '';
-            img.style.backgroundSize = '';
-            img.style.backgroundRepeat = '';
-            img.style.backgroundColor = '';
-            img.dataset.processed = 'false';
         }
-
-
-    }
-
-    // Observes armor durability changes.
-    function setupDurabilityObserver(sidebar) {
-        if (durabilityObserver) {
-            durabilityObserver.disconnect();
-            durabilityObserver = null;
-        }
-        const durabilityDiv = sidebar.querySelector('div.opElem');
-        if (!durabilityDiv) return;
-        durabilityObserver = new MutationObserver(() => {
-            // Durability changes handled by layouts script
-        });
-        durabilityObserver.observe(durabilityDiv, {
-            attributes: true,
-            attributeFilter: ['style'],
-            characterData: true,
-            childList: true,
-            subtree: true
-        });
+        renderSprite();
     }
 
     // Observes armor slot changes.
@@ -319,86 +257,35 @@
         }
         const armorSlotContainer = document.querySelector('[data-slottype="armour"]');
         if (!armorSlotContainer) return;
-        const armorSlot = armorSlotContainer.querySelector('.item');
-        if (!armorSlot) return;
-        armorSlotObserver = new MutationObserver((mutations) => {
-            let needsUpdate = false;
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes') {
-                    if (mutation.attributeName === 'data-type' || mutation.attributeName === 'data-itemtype') {
-                        needsUpdate = true;
-                    }
-                } else if (mutation.type === 'childList') {
-                    needsUpdate = true;
-                }
-            });
-            if (needsUpdate) updateSidebarArmour();
-        });
-        armorSlotObserver.observe(armorSlot, {
+        armorSlotObserver = new MutationObserver(updateSidebarArmour);
+        armorSlotObserver.observe(armorSlotContainer, {
             attributes: true,
             attributeFilter: ['data-type', 'data-itemtype'],
-            childList: true
-        });
-    }
-
-    // Observes sidebar image changes.
-    function setupSidebarImgObserver(sidebar) {
-        if (sidebarImgObserver) {
-            sidebarImgObserver.disconnect();
-            sidebarImgObserver = null;
-        }
-        const img = sidebar.querySelector('img');
-        if (!img) return;
-        sidebarImgObserver = new MutationObserver((mutations) => {
-            let needsUpdate = false;
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
-                    const newSrc = mutation.target.src;
-                    if (newSrc !== transparentSrc) needsUpdate = true;
-                }
-            });
-            if (needsUpdate) setTimeout(updateSidebarArmour, 100);
-        });
-        sidebarImgObserver.observe(img, {
-            attributes: true,
-            attributeFilter: ['src']
+            childList: true,
+            subtree: true
         });
     }
 
     // Sets up observers for sidebar armor container.
     function setupSidebarContainerObserver() {
         const sidebar = document.getElementById('sidebarArmour');
-        if (!sidebar) return;
-        const childObserver = new MutationObserver((mutations) => {
-            let needsUpdate = false;
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'childList' || mutation.type === 'characterData') {
-                    needsUpdate = true;
-                }
-            });
-            if (needsUpdate) setTimeout(updateSidebarArmour, 50);
-            const img = sidebar.querySelector('img');
-            if (img && !img.dataset.sidebarObserver) {
-                setupSidebarImgObserver(sidebar);
-                img.dataset.sidebarObserver = 'true';
-            }
-            setupDurabilityObserver(sidebar);
-            setupArmorSlotObserver();
-        });
-        childObserver.observe(sidebar, {
-            childList: true,
-            subtree: true,
-            characterData: true
-        });
-        setupSidebarImgObserver(sidebar);
-        setupDurabilityObserver(sidebar);
+        sidebarArmourObserver?.disconnect();
         setupArmorSlotObserver();
+        if (!sidebar) return;
+        sidebarArmourObserver = new MutationObserver(updateSidebarArmour);
+        sidebarArmourObserver.observe(sidebar, {
+            childList: true,
+            attributes: true,
+            attributeFilter: ['data-type']
+        });
         updateSidebarArmour();
     }
 
     // Applies colored images to inventory and collection items.
     function updateItemImages() {
-        const items = document.querySelectorAll('.item:not([data-processed]), .fakeItem:not([data-processed])');
+        const items = document.querySelectorAll(
+            '.item:not(#sidebarArmour, [data-processed]), .fakeItem:not(#sidebarArmour, [data-processed])'
+        );
         items.forEach(item => {
             const itemType = item.dataset.type || '';
             let baseType = item.dataset.itemtype;
@@ -520,7 +407,7 @@
                         if (node.classList?.contains('item') || node.classList?.contains('fakeItem') || node.querySelector?.('.item') || node.querySelector?.('.fakeItem')) {
                             shouldUpdate = true;
                         }
-                        if (node.id === 'sidebarArmour') {
+                        if (node.id === 'sidebarArmour' || node.querySelector?.('#sidebarArmour')) {
                             sidebarAdded = true;
                         }
                         if (node.matches?.('[data-slottype="armour"]') || node.querySelector?.('[data-slottype="armour"]')) {
@@ -551,12 +438,7 @@
         }
     });
 
-    // Initializes on page load.
-    function initializeImages() {
-        updateItemImages();
-        updateTooltipImages();
-        setupSidebarContainerObserver();
-    }
-    if (document.readyState === 'complete') initializeImages();
-    else window.addEventListener('load', initializeImages, { once: true });
+    updateItemImages();
+    updateTooltipImages();
+    setupSidebarContainerObserver();
 })();
