@@ -8,7 +8,7 @@
 // @updateURL      https://github.com/XeiDaMoKa/Dead-Frontier/raw/main/Cheapest.user.js
 // @supportURL     https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send
 // @supportURL     https://github.com/XeiDaMoKa/Dead-Frontier/issues
-// @icon           https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/img/Cheapest-Logo.png
+// @icon           https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/chrome-extension/art/Cheapest-Logo.png
 // @match          https://fairview.deadfrontier.com/*
 // @grant          GM_xmlhttpRequest
 // ==/UserScript==

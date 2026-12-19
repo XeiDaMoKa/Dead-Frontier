@@ -9,7 +9,7 @@
 // @supportURL     https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send
 // @supportURL     https://github.com/XeiDaMoKa/Dead-Frontier/issues
 // @match          https://fairview.deadfrontier.com/*
-// @icon           https://host.xeidamoka.com/DeadFrontier/Scripts/Market/img/Market-Logo.png
+// @icon           https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/chrome-extension/art/Market-Logo.png
 // @grant          GM_xmlhttpRequest
 // ==/UserScript==
 

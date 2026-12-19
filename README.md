@@ -1,25 +1,23 @@
-# Dead Frontier Script Collection
+# <img src="chrome-extension/art/icon48.png" width="38" alt="" /> XeiDeadFrontier
 
-A set of user-scripts to enhance your Dead Frontier gaming experience with organized layout and quality-of-life improvements.
+Seven tools for the original Dead Frontier browser game in Fairview. Install the Chrome extension and switch features on and off, or install individual userscripts.
 
----
----
+## Install the Chrome extension
 
-## 🐾 Step by Step
+1. Download **XeiDeadFrontier-v1.0.0.zip** from the [GitHub release](https://github.com/XeiDaMoKa/Dead-Frontier/releases/tag/v1.0.0) and extract it to a folder you can keep.
+2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
+4. Open XeiDeadFrontier from the toolbar to choose your tools, then reload [Dead Frontier](https://fairview.deadfrontier.com/onlinezombiemmo/index.php).
 
-1. Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) from Chrome Store.
-2. Click the **Install** button for each script below (or visit the file and click raw).
-3. After redirecting, click **Install** in Tampermonkey.
-4. Refresh your Dead Frontier page.
-5. If prompted, select **Always allow this domain**.
+If you're switching from userscripts, disable the matching scripts in your manager to avoid duplicate controls. In the same browser profile, your saved Fairview favorites, ignored items, and Collection Book entries carry over.
 
-Any kind of suggestions, problems or bugs let me know at
-[![Dead Frontier](https://img.shields.io/badge/%F0%9F%A7%9F_DeadFrontier-663300?style=flat)](https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send)
-or
-[![Issues](https://img.shields.io/badge/%F0%9F%90%9E_Issues-660000?style=flat)](https://github.com/XeiDaMoKa/Dead-Frontier/issues)
+To update, extract the new package into the same folder and click **Reload** in `chrome://extensions`.
 
----
----
+## Install individual userscripts
+
+Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) or use your existing userscript manager. Open an **Install** link below, confirm it in the manager, and reload the game.
+
+**Favorites** uses the favorite icons from **Layouts**. **Market** can work on its own. Its drag-to-favorite shortcut uses the Marketplace icon from **Layouts**.
 
 ## Index
 
@@ -36,9 +34,9 @@ or
 
 ### <a id="layouts"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Layouts/img/Layouts-Logo.png" width="40" /> Layouts Script
+## <img src="chrome-extension/art/Layouts-Logo.png" width="40" /> Layouts Script
 
-[![Install](https://img.shields.io/badge/Install-660099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Layouts/File/Layouts.user.js)
+[Install Layouts](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Layouts.user.js)
 
 ### Features
 - Comfortaa Font (change code to any Google Font)
@@ -59,9 +57,9 @@ or
 
 ### <a id="prices"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Prices/img/Prices-Logo.png" width="40" /> Prices Script
+## <img src="chrome-extension/art/Prices-Logo.png" width="40" /> Prices Script
 
-[![Install](https://img.shields.io/badge/Install-006600?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Prices/File/Prices.user.js)
+[Install Prices](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Prices.user.js)
 
 ### Features
 - Lowest market prices in tooltip on item hover (60sec) (color dependent)
@@ -76,9 +74,9 @@ or
 
 ### <a id="items"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Items/img/Items-Logo.png" width="40" /> Items Script
+## <img src="chrome-extension/art/Items-Logo.png" width="40" /> Items Script
 
-[![Install](https://img.shields.io/badge/Install-ff4500?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Items/File/Items.user.js)
+[Install Items](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Items.user.js)
 
 ### Features
 - Fixes the item images for the colored version
@@ -91,9 +89,9 @@ or
 
 ### <a id="market"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Market/img/Market-Logo.png" width="40" /> Market Script
+## <img src="chrome-extension/art/Market-Logo.png" width="40" /> Market Script
 
-[![Install](https://img.shields.io/badge/Install-000099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Market/File/Market.user.js)
+[Install Market](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Market.user.js)
 
 ### Features
 - Colors the item names in the market
@@ -111,9 +109,9 @@ or
 
 ### <a id="missions"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Missions/img/Missions-Logo.png" width="40" /> Missions Script
+## <img src="chrome-extension/art/Missions-Logo.png" width="40" /> Missions Script
 
-[![Install](https://img.shields.io/badge/Install-660000?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Missions/File/Missions.user.js)
+[Install Missions](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Missions.user.js)
 
 ### Features
 - Redesigns the missions layout
@@ -125,9 +123,9 @@ or
 
 ### <a id="cheapest"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/img/Cheapest-Logo.png" width="40" /> Cheapest Script
+## <img src="chrome-extension/art/Cheapest-Logo.png" width="40" /> Cheapest Script
 
-[![Install](https://img.shields.io/badge/Install-999900?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/File/Cheapest.user.js)
+[Install Cheapest](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Cheapest.user.js)
 
 ### Features
 - Works only in Inner City inventory
@@ -142,9 +140,9 @@ or
 
 ### <a id="favorites"></a>
 
-## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Favorites/img/Favorites-Logo.png" width="40" /> Favorites Script
+## <img src="chrome-extension/art/Favorites-Logo.png" width="40" /> Favorites Script
 
-[![Install](https://img.shields.io/badge/Install-990099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Favorites/File/Favorites.user.js)
+[Install Favorites](https://raw.githubusercontent.com/XeiDaMoKa/Dead-Frontier/main/Favorites.user.js)
 
 ### Features
 (This script is just enhancements for the Layout script favorite feature)
