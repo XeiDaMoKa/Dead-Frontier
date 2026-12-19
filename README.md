@@ -14,9 +14,9 @@ A set of user-scripts to enhance your Dead Frontier gaming experience with organ
 5. If prompted, select **Always allow this domain**.
 
 Any kind of suggestions, problems or bugs let me know at
-[![Dead Frontier](https://img.shields.io/badge/%F0%9F%A7%9F_DeadFrontier-663300?style=for-the-badge)](https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send)
+[![Dead Frontier](https://img.shields.io/badge/%F0%9F%A7%9F_DeadFrontier-663300?style=flat)](https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send)
 or
-[![Issues](https://img.shields.io/badge/%F0%9F%90%9E_Issues-660000?style=for-the-badge)](https://github.com/XeiDaMoKa/Dead-Frontier/issues)
+[![Issues](https://img.shields.io/badge/%F0%9F%90%9E_Issues-660000?style=flat)](https://github.com/XeiDaMoKa/Dead-Frontier/issues)
 
 ---
 ---
@@ -38,7 +38,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Layouts/img/Layouts-Logo.png" width="40" /> Layouts Script
 
-[![Install](https://img.shields.io/badge/Install-660099?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Layouts/File/Layouts.user.js)
+[![Install](https://img.shields.io/badge/Install-660099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Layouts/File/Layouts.user.js)
 
 ### Features
 - Comfortaa Font (change code to any Google Font)
@@ -61,7 +61,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Prices/img/Prices-Logo.png" width="40" /> Prices Script
 
-[![Install](https://img.shields.io/badge/Install-006600?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Prices/File/Prices.user.js)
+[![Install](https://img.shields.io/badge/Install-006600?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Prices/File/Prices.user.js)
 
 ### Features
 - Lowest market prices in tooltip on item hover (60sec) (color dependent)
@@ -78,7 +78,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Items/img/Items-Logo.png" width="40" /> Items Script
 
-[![Install](https://img.shields.io/badge/Install-ff4500?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Items/File/Items.user.js)
+[![Install](https://img.shields.io/badge/Install-ff4500?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Items/File/Items.user.js)
 
 ### Features
 - Fixes the item images for the colored version
@@ -93,7 +93,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Market/img/Market-Logo.png" width="40" /> Market Script
 
-[![Install](https://img.shields.io/badge/Install-000099?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Market/File/Market.user.js)
+[![Install](https://img.shields.io/badge/Install-000099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Market/File/Market.user.js)
 
 ### Features
 - Colors the item names in the market
@@ -113,7 +113,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Missions/img/Missions-Logo.png" width="40" /> Missions Script
 
-[![Install](https://img.shields.io/badge/Install-660000?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Missions/File/Missions.user.js)
+[![Install](https://img.shields.io/badge/Install-660000?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Missions/File/Missions.user.js)
 
 ### Features
 - Redesigns the missions layout
@@ -127,7 +127,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/img/Cheapest-Logo.png" width="40" /> Cheapest Script
 
-[![Install](https://img.shields.io/badge/Install-999900?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/File/Cheapest.user.js)
+[![Install](https://img.shields.io/badge/Install-999900?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Cheapest/File/Cheapest.user.js)
 
 ### Features
 - Works only in Inner City inventory
@@ -144,7 +144,7 @@ or
 
 ## <img src="https://host.xeidamoka.com/DeadFrontier/Scripts/Favorites/img/Favorites-Logo.png" width="40" /> Favorites Script
 
-[![Install](https://img.shields.io/badge/Install-990099?style=for-the-badge)](https://host.xeidamoka.com/DeadFrontier/Scripts/Favorites/File/Favorites.user.js)
+[![Install](https://img.shields.io/badge/Install-990099?style=flat)](https://host.xeidamoka.com/DeadFrontier/Scripts/Favorites/File/Favorites.user.js)
 
 ### Features
 (This script is just enhancements for the Layout script favorite feature)
@@ -163,10 +163,10 @@ or
 
 ## Sources
 
-[![Website](https://img.shields.io/badge/%F0%9F%8C%90_Website-330066?style=for-the-badge)](https://xeidamoka.com/DeadFrontier/Scripts)
-[![GitHub](https://img.shields.io/badge/GitHub-003366?style=for-the-badge&logo=github&logoColor=white)](https://github.com/XeiDaMoKa/Dead-Frontier)
-[![Support](https://img.shields.io/badge/%F0%9F%A7%9F_Support-663300?style=for-the-badge)](https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send)
-[![Issues](https://img.shields.io/badge/%F0%9F%90%9E_Issues-660000?style=for-the-badge)](https://github.com/XeiDaMoKa/Dead-Frontier/issues)
+[![Website](https://img.shields.io/badge/%F0%9F%8C%90_Website-330066?style=flat)](https://xeidamoka.com/DeadFrontier/Scripts)
+[![GitHub](https://img.shields.io/badge/GitHub-003366?style=flat&logo=github&logoColor=white)](https://github.com/XeiDaMoKa/Dead-Frontier)
+[![Support](https://img.shields.io/badge/%F0%9F%A7%9F_Support-663300?style=flat)](https://fairview.deadfrontier.com/onlinezombiemmo/index.php?action=pm;sa=send)
+[![Issues](https://img.shields.io/badge/%F0%9F%90%9E_Issues-660000?style=flat)](https://github.com/XeiDaMoKa/Dead-Frontier/issues)
 
 ---
 
